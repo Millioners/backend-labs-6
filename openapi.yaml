@@ -1,0 +1,33 @@
+cd /d/lab6/backend-labs-6
+cat > openapi.yaml <<'EOF'
+openapi: 3.0.0
+info:
+  title: Lab 6 - Subscriber API
+  version: 1.0.0
+paths:
+  /api/subscribers:
+    get:
+      summary: Get subscribers - SubscriberApiViewer
+      security: [{keycloak_auth_code: []}, {keycloak_client_credentials: []}]
+      responses: {'200': {description: OK}}
+    post:
+      summary: Create subscriber - SubscriberApiWriter
+      security: [{keycloak_auth_code: []}, {keycloak_client_credentials: []}]
+      responses: {'201': {description: Created}}
+components:
+  securitySchemes:
+    keycloak_client_credentials:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: http://localhost:8080/realms/laravel-lab/protocol/openid-connect/token
+          scopes: {openid: OpenID}
+    keycloak_auth_code:
+      type: oauth2
+      flows:
+        authorizationCode:
+          authorizationUrl: http://localhost:8080/realms/laravel-lab/protocol/openid-connect/auth
+          tokenUrl: http://localhost:8080/realms/laravel-lab/protocol/openid-connect/token
+          scopes: {openid: OpenID, profile: Profile}
+EOF
+cat openapi.yaml
